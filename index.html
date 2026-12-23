@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><link rel="icon" href="data:," /><title>DUSTLINE · 尘境突袭</title
+  ><link rel="stylesheet" href="/style.css" />
+  <body>
+    <main id="menu">
+      <header>
+        <b><i></i> DUSTLINE</b><span id="online">正在连接</span
+        ><button id="sound" aria-label="音效">声音　开</button
+        ><button id="help">⌨　操作说明</button>
+      </header>
+      <section>
+        <small>///　战术射击　 /　 小队歼灭</small>
+        <h1>DUSTLINE</h1>
+        <h2>尘 境 突 袭</h2>
+        <nav>
+          <button id="solo" aria-pressed="true">单人行动</button
+          ><button id="multi" aria-pressed="false">多人联机</button>
+        </nav>
+        <div id="network" hidden>
+          <label for="room">房间号</label
+          ><input
+            id="room"
+            placeholder="留空进入公共房间"
+            maxlength="10"
+            autocomplete="off"
+          />
+          <div>
+            输入相同的字母或数字即可与朋友同房。<br />2–8 人自由对战，先击败 10
+            人获胜。
+          </div>
+          <div id="status" role="status"></div>
+        </div>
+        <div id="soloOptions">
+          <div class="row">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="8" />
+              <path d="M12 0v7m0 10v7M0 12h7m10 0h7" /></svg
+            >敌人数量
+            <aside>
+              <button>−</button><strong>5</strong><button>＋</button>
+            </aside>
+          </div>
+          <div class="row">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 10l9-6 9 6M3 16l9-6 9 6M3 22l9-6 9 6" /></svg
+            >敌人难度
+            <aside id="levels">
+              <button>简单</button><button class="active">普通</button
+              ><button>困难</button>
+            </aside>
+          </div>
+          <div class="row">
+            <svg viewBox="0 0 24 24">
+              <circle cx="9" cy="8" r="4" />
+              <path d="M1 21a8 8 0 0 1 16 0M19 7v8m-4-4h8" /></svg
+            >AI 队友
+            <aside>
+              <button>−</button><strong>2</strong><button>＋</button>
+            </aside>
+          </div>
+        </div>
+        <button id="start">开始行动 <span>⟩⟩</span></button>
+      </section>
+      <footer>
+        <small>MAP　 /　 01</small><br />荒漠前哨　<span>OUTPOST 07</span>
+      </footer>
+    </main>
+    <div id="hud" hidden>
+      <div id="score"></div>
+      <div id="cross">+</div>
+      <div id="hp"></div>
+      <div id="ammo"></div>
+    </div>
+    <dialog>
+      <h3></h3>
+      <p></p>
+      <button id="resume">继续</button><button id="back">返回菜单</button>
+    </dialog>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
