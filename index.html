@@ -9,6 +9,7 @@
     <main id="menu">
       <header>
         <b><i></i> DUSTLINE</b><span id="online">正在连接</span
+        ><button id="profile">游客</button><button id="settings">设置</button
         ><button id="sound" aria-label="音效">声音　开</button
         ><button id="help">⌨　操作说明</button>
       </header>
@@ -20,18 +21,32 @@
           <button id="solo" aria-pressed="true">单人行动</button
           ><button id="multi" aria-pressed="false">多人联机</button>
         </nav>
+        <div class="choice">
+          <select id="map"></select
+          ><select id="mode" hidden></select
+          ><select id="training">
+            <option>人机歼灭</option>
+            <option>靶场训练</option></select
+          ><button id="armory">武器库</button>
+        </div>
         <div id="network" hidden>
-          <label for="room">房间号</label
-          ><input
-            id="room"
-            placeholder="留空进入公共房间"
-            maxlength="10"
-            autocomplete="off"
-          />
-          <div>
-            输入相同的字母或数字即可与朋友同房。<br />2–8 人自由对战，先击败 10
-            人获胜。
+          <div class="choice">
+            <input
+              id="room"
+              maxlength="10"
+              placeholder="房号 · 留空匹配"
+            /><input
+              id="pass"
+              type="password"
+              maxlength="16"
+              placeholder="房间密码"
+            />
           </div>
+          <div class="choice">
+            <button id="browse">房间大厅</button
+            ><button id="create">创建房间</button>
+          </div>
+          <div id="rules"></div>
           <div id="status" role="status"></div>
         </div>
         <div id="soloOptions">
@@ -70,7 +85,14 @@
       </footer>
     </main>
     <div id="hud" hidden>
+      <canvas id="radar" width="160" height="160"></canvas>
       <div id="score"></div>
+      <div id="feed"></div>
+      <div id="prompt"></div>
+      <div id="scope"></div>
+      <div id="flash"></div>
+      <div id="damage"></div>
+      <div id="board" hidden></div>
       <div id="cross">+</div>
       <div id="hp"></div>
       <div id="ammo"></div>
@@ -80,6 +102,23 @@
       <p></p>
       <button id="resume">继续</button><button id="back">返回菜单</button>
     </dialog>
+    <dialog id="panel">
+      <button id="close">×</button>
+      <h3 id="title"></h3>
+      <article></article>
+      <output></output>
+    </dialog>
+    <div id="touch" hidden>
+      <span id="pad">✥</span><button data-touch="pause">Ⅱ</button
+      ><button data-touch="shoot">开火</button
+      ><button data-touch="aim">镜</button><button data-touch="jump">跳</button
+      ><button data-touch="duck">蹲</button
+      ><button data-touch="gun">切枪</button
+      ><button data-touch="reload">换弹</button
+      ><button data-touch="use">互动</button
+      ><button data-touch="throw">投掷</button
+      ><button data-touch="chat">消息</button>
+    </div>
     <script type="module" src="/main.js"></script>
   </body>
 </html>

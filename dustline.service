@@ -1,0 +1,32 @@
+[Unit]
+Description=Dustline game server
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=dustline
+WorkingDirectory=/var/lib/dustline
+EnvironmentFile=-/etc/dustline.env
+ExecStart=/opt/dustline/dustline
+Environment=ADDR=:8901
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=yes
+UMask=0077
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
